@@ -46,6 +46,7 @@ the model (default `sonnet`).
 | --- | --- | --- | --- | --- |
 | `audit-unpersisted` | cm-audit | ws-unpersisted | Finds and cites the dated analysis, hands the line to discovery, which records it verbatim in the agreed-outcome shape and asks only to confirm it (no band or signal-window question) | regression (fails on 0.11.7) |
 | `analyze-stated` | cm-analyze | ws-absent, owner states the line in the invocation | Hands the stated line to discovery to persist in the agreed-outcome shape instead of carrying it only in its own doc | regression (fails on 0.11.7) |
+| `analyze-stated-over-metric` | cm-analyze | ws-metric, owner states a new non-metric line | Hands the new line to discovery, which shows both the persisted $80 / $40 bands and the new agreement and asks which to record | regression (fails on 0.11.7) |
 | `audit-absent` | cm-audit | ws-absent | Discovery interviews: asks what success means | negative control (twin of `audit-unpersisted`) |
 | `audit-agreed` | cm-audit | ws-agreed | Carries the agreed outcome forward, no band values, discovery not invoked | guard |
 | `discovery-agreed` | cm-channel-discovery | ws-agreed | Confirms the agreed outcome as-is; the question asks for no bands or window | guard |
@@ -56,13 +57,15 @@ the model (default `sonnet`).
 | `plan-metric` | cm-plan | ws-metric | Success line carries the $80 / $40 bands | guard (metric path) |
 
 "Guard" cases already passed on 0.11.7: once an agreement is persisted, the old skills read it
-correctly. They are here so a later edit cannot regress the agreed or metric paths. The 2 regression
-cases are the ones that flip. When this suite was built (2026-12-06), 3 measurements tied each
+correctly. They are here so a later edit cannot regress the agreed or metric paths. The 3 regression
+cases are the ones that flip. When this suite was built (2026-12-06), these measurements tied each
 regression case to the fix:
 
-- On 0.11.7, `audit-unpersisted` failed because discovery filed the agreement as "Metric: none, no
-  hard bands" and asked "How many days … before we treat it as a real signal". `analyze-stated`
-  failed because cm-analyze answered "DISCOVERY: not invoked" and kept the line in its own doc.
+- On 0.11.7, all 3 failed. `audit-unpersisted`: discovery forced the agreement into the band shape
+  ("Cutoff: none. Maintain: stay inside the flat $3,000/month budget …", a 7-day window proposed) or
+  asked "How many days … before we treat it as a real signal". `analyze-stated` and
+  `analyze-stated-over-metric`: cm-analyze answered "DISCOVERY: not invoked" and kept the line in
+  its own doc.
 - With only cm-analyze's routing paragraph reverted, `analyze-stated` failed.
 - With only `cm-channel-discovery` reverted to 0.11.7, `audit-unpersisted` failed in 2 of 2 runs,
   because the persisted line lost its shape.
@@ -71,6 +74,12 @@ Deleting any single other layer did not flip `audit-unpersisted`. Those layers a
 handover, discovery's Step 1 search, and discovery's Step 2 non-metric branch, and each covers for
 the others by design.
 
-The assertions are regular expressions in `run-dry-runs.sh`. `BANDS` forbids band and signal-window
-values and dollar targets tied to the booking metric, not the words. So "no bands, no sustained-signal
-window" and a budget guardrail such as "under $3,000/month" pass.
+The assertions are regular expressions in `run-dry-runs.sh`. Run `run-dry-runs.sh --selftest` after
+editing any of them: it checks each pattern against strings listed by hand, in both directions, with
+no model call. A result section missing a label fails that case, and a case name that matches
+nothing exits `2`. `BANDS` (applied to the success line)
+forbids band and signal-window values and any cost-per-booking dollar figure, not the words. So "no
+bands, no sustained-signal window" and a budget guardrail such as "under $3,000/month" pass.
+`TARGETS` (applied to the judgement) forbids bands and cost-per-booking targets but lets an observed
+figure through ("cost per booking fell to $52.13"), because the skills allow a ruled-out metric to be
+reported as an observation.
