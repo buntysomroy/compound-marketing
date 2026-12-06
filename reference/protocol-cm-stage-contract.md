@@ -177,12 +177,12 @@ The first example fails because the headline rate has no denominator, no coverag
 
 **The "First step" field is a command, not a description.** It must be something the user can paste as-is to continue — never a sentence describing what should happen next. Two cases:
 
-1. **A blocking open item this stage's resume can close remains** (`Blocking: yes` and `Outside owner: no`). The first step is THIS stage's own resume invocation, addressed at the specific open items — never the next pipeline stage. Shape: `` `/cm-<stage> — resume open items: "<doc title>"` ``. This routes back into the same stage (see the stage's own Resume Mode, most stages should define one alongside their Step 4/5 artifact-writing step) to close the gaps, not forward into analysis/planning built on an artifact that admits it isn't finished.
+1. **A blocking open item this stage's resume can close remains** (`Blocking: yes`, `Outside owner: no`, and not scope-defining). The first step is THIS stage's own resume invocation, addressed at the specific open items — never the next pipeline stage. Shape: `` `/cm-<stage> — resume open items: "<doc title>"` ``. This routes back into the same stage (see the stage's own Resume Mode, most stages should define one alongside their Step 4/5 artifact-writing step) to close the gaps, not forward into analysis/planning built on an artifact that admits it isn't finished.
 2. **Otherwise** (no open items, only non-blocking ones, or blocking ones only an outside party can close). The first step is the next pipeline stage's normal invocation, with two additions:
    - **Outside-owned blocking items** are named in `Waiting on outside party`, each with its owner and the finding it caps. Resume mode cannot close an item that waits on someone else's action, so routing to it would be a loop that cannot finish. The next stage starts, and it treats each capped finding as capped: it may cite it only with its cap, and nothing it concludes may rest on it as confirmed, until the item closes.
-   - **Scope-defining items** (Step 6) are named in the command itself, e.g. `` `/cm-plan "<doc title>" — scope items open: OI-2, OI-3` ``. Analysis may finish with them open; the plan's Scope gate (Step 6) settles them. A stage before the plan carries them forward as open in its own Open Items.
+   - **Scope-defining items** (Step 6) are named in the command itself, e.g. `` `/cm-plan "<doc title or path>" — scope items open: OI-2, OI-3` `` (the suffix is a pointer; the plan's Scope gate still reads the artifact's Open Items). Analysis may finish with them open; the plan's Scope gate (Step 6) settles them. A stage before the plan names them the same way in its next-stage command, and the next stage carries them forward, still open and with the same wording, into its own Open Items, so the plan's input always holds them.
 
-Mixed cases. A closable blocking item and an outside-owned one together → rule 1: the resume closes what it can and carries the outside-owned item forward still open. An outside-owned item that is also scope-defining → rule 2, and the plan's Scope gate still applies to it.
+Mixed cases. A closable blocking item and an outside-owned one together → rule 1: the resume closes what it can and carries the outside-owned item forward still open. A scope-defining item never routes to resume, even when it is blocking and waits only on the user: resume mode cannot settle a "what are we building" decision, so it goes by rule 2 to the plan's Scope gate, and the finding it caps stays capped until then. An outside-owned item that is also scope-defining → rule 2, and the Scope gate still applies to it.
 
 Never mix the two: if rule 1 applies, the first step is the resume command, full stop — do not simultaneously suggest advancing to the next stage as an alternative in the same field. If the user wants to advance anyway despite open items, that's their call to make explicitly, not a default the handoff offers.
 
@@ -247,7 +247,7 @@ The three flags are independent; one item can carry any combination.
 - **Blocking — an evidence gap blocks only the conclusions that depend on it.** `yes` names the finding(s) it caps. Those findings reference the item by ID and stay capped; every other finding in the doc, and the conclusions built on them, stay usable downstream. A gap that caps no finding is `no`.
 - **Scope-defining — a material question about what the work is.** `yes` when the item asks which deliverable, target, direction, audience or success line the work commits to, the data cannot answer it, only a decision can, and the plan's actions would differ with the answer. A number we do not have yet is an evidence gap, not a scope question, even when it is blocking. A question whose answer would not change the plan is non-material: `no`, and it stays a non-blocking note.
 - **Outside owner — only someone outside this session can close it.** `yes` when another team, the client, a vendor or a platform must act before it closes, so this stage's resume mode cannot close it. The user in the session is not outside: an item waiting on the user's decision is `no`. When `Owner` names another team's, the client's or a vendor's action, `Outside owner` is `yes` and names the same party; the two fields never disagree.
-- **Artifacts written before these fields existed** (plugin 0.11.7 and earlier) carry only `Blocking`. Read a missing `Outside owner` from the `Owner` field by the rule above. Read a missing `Scope-defining` as unclassified, never as `no`: the plan's Scope gate classifies it itself.
+- **Artifacts written before these fields existed** (plugin 0.11.7 and earlier) carry only `Blocking`. Read a missing `Outside owner` from the `Owner` field by the rule above. Wherever a skill says "an item this stage can close", it means `Outside owner: no` read this way, and not scope-defining. Read a missing `Scope-defining` as unclassified, never as `no`: the plan's Scope gate classifies it itself.
 
 ### The Scope gate — no unconditional plan over an open scope question
 
@@ -260,11 +260,11 @@ A scope-defining item is **settled** when one of these holds:
 
 An item that is not settled leaves one exit: **conditional alternatives** — the plan presents one branch per plausible answer, each with its own actions, and its header reads `Plan status: conditional on <OI-ids>`. Ask the user to resolve the item or approve an assumption first; when the run cannot ask (unattended, a dry run), take the conditional exit. A conditional plan may go to `/cm-review`; `/cm-agent-plan` compiles only an unconditional plan or one branch the user has chosen and that choice is logged.
 
-The gate prints exactly one line before the plan is drafted, and the plan header carries the matching `Plan status:` line:
+The gate prints exactly one line before the plan is drafted, and the plan header carries the matching `Plan status:` line. With several scope-defining items, any unsettled item makes the line `OPEN`, listing only the unsettled ones; `SETTLED` lists every item, separated by `; `.
 
 - `Scope gate: CLEAR — no scope-defining open items` → `Plan status: unconditional`
-- `Scope gate: SETTLED — <OI-id>: <resolved | assumption approved> (<decision id or closure>)` → `Plan status: unconditional`
-- `Scope gate: OPEN — <OI-ids>: <the question>` → `Plan status: conditional on <OI-ids>` unless the user settles it before the draft
+- `Scope gate: SETTLED — <OI-id>: <resolved | assumption approved> (<decision id or closure>)[; <OI-id>: …]` → `Plan status: unconditional`
+- `Scope gate: OPEN — <OI-id>: <the question>[; <OI-id>: <the question>]` → `Plan status: conditional on <OI-ids>` unless the user settles them before the draft
 
 An unconditional plan written over an open scope-defining item is a P0 at `/cm-review`.
 

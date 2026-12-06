@@ -79,7 +79,8 @@ Rules:
   `ce-plan` for a brainstorm/requirements doc, `ce-doc-review` for a plan awaiting review,
   `cm-<next stage>` for a CM stage doc with no blocking Open Items, `cm-<same stage> — resume open
   items:` when the artifact's Open Items include a blocking one this stage can close (contract Step 4
-  rule; a blocking item only an outside party can close does not route to resume).
+  rule; Step 6 defines "can close", including for artifacts with no `Outside owner` field). A blocking
+  item only an outside party can close, or a scope-defining one, does not route to resume.
 - Line 2 is the tracker pointer when one exists (`Work Board item: <id>` in ZenMaid; the issue URL
   in RPD). `/gut-check` fires on it; hydration reads it.
 - Scope a unit range only when the plan itself defines units and the next session should stop

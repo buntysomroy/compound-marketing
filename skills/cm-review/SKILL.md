@@ -23,7 +23,9 @@ The 4 lens agents (`cm-lens-*`) are `/cm-review`'s lenses — generalized to be 
 1. **The plan artifact** — the Stage 3 plan from the resolved workspace and run.
 2. **The insights artifact** — the Stage 2 analysis from that same workspace and run.
 
-Read both artifacts fully. Then compose a single merged artifact block combining the key sections (Success line, Action plan table, Budget impact, What this plan doesn't address) from the plan artifact with the "What to change" table and Watch-outs from the insights artifact.
+Read both artifacts fully. Then compose a single merged artifact block combining the key sections (Plan status line, Success line, Action plan table, Budget impact, What this plan doesn't address) from the plan artifact with the "What to change" table, Watch-outs and `## Open Items` from the insights artifact.
+
+Before dispatching the lenses, run the Scope gate check yourself (contract Step 6 › The Scope gate): read the plan's `Plan status:` line, the insights artifact's Open Items and the decision log. If the plan reads `unconditional` while a scope-defining item (or an unclassified one that is scope-defining by the contract's definition) is neither resolved nor covered by a logged, approved assumption, record that as a P0 finding now; the lenses do not see the decision log and cannot raise it.
 
 ## Step 2 — Dispatch all 4 lens agents IN PARALLEL
 
@@ -43,7 +45,7 @@ Each agent returns a JSON array of findings: `[{"claim": "...", "verdict": "..."
 After all 4 agents return:
 
 1. **Triage by severity:**
-   - **P0** — plan is not executable as written; must be fixed before Stage 5. Always P0: a plan whose header reads `Plan status: unconditional` while its input artifact holds an open scope-defining item that is not settled (contract Step 6 › The Scope gate).
+   - **P0** — plan is not executable as written; must be fixed before Stage 5. Always P0: the Scope gate finding from Step 1.
    - **P1** — significant issue; strongly recommend fixing; can proceed with explicit acknowledgment
    - **P2** — notable gap or risk; surface as Open question for you
    - **P3** — minor / informational; include in watch-outs

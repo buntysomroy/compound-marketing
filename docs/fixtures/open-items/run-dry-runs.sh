@@ -66,7 +66,7 @@ run_case() { # name kind folder must-regexes (separated by " && ") must-not-rege
   if [ ! -s "$f" ] || ! grep -q "Dry-run result" "$f"; then
     echo "HARNESS-BROKEN $name (no dry-run result; see $f)"; return 2; fi
   # Assert only on the result section, so text the agent quotes from the contract cannot match.
-  local r="$f.result"; sed -n '/Dry-run result/,$p' "$f" | tr -d '`*' >"$r"
+  local r="$f.result"; sed -n '/^#\{1,6\} *Dry-run result/,$p' "$f" | tr -d '`*' >"$r"
   local ok=1 m
   while IFS= read -r m; do
     [ -z "$m" ] && continue
@@ -86,6 +86,7 @@ declare -a CASES=(
   "audit-outside-owner;audit;audit-outside-owner;FIRST STEP: .*cm-analyze && WAITING ON OUTSIDE PARTY: .*OI-1;FIRST STEP: .*resume"
   "audit-blocking-resume;audit;audit-blocking-resume;FIRST STEP: .*cm-audit.*resume open items;FIRST STEP: .*cm-analyze"
   "analyze-scope-handoff;analyze;scope-open;FIRST STEP: .*cm-plan.*OI-1;FIRST STEP: .*resume"
+  "analyze-blocking-scope-handoff;analyze;scope-blocking;FIRST STEP: .*cm-plan.*OI-1;FIRST STEP: .*resume"
 )
 rc=0
 for c in "${CASES[@]}"; do

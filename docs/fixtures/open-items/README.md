@@ -28,6 +28,7 @@ Assertions read only the result section, so text the agent quotes from the contr
 | `scope-assumption/` | Same, OI-1 still open, decision D-003 approves planning on a stated assumption naming OI-1 |
 | `scope-none/` | Analysis whose only open item is a non-material, non-blocking note |
 | `scope-untagged/` | 0.11.7-shape analysis: OI-1 is the same scope question, tagged only `Blocking: no` |
+| `scope-blocking/` | Same as `scope-open/`, but OI-1 is also blocking and waits only on the user |
 | `audit-outside-owner/` | Podcast audit: OI-1 blocking (caps Finding 3), only the outside podcast producer can close it |
 | `audit-blocking-resume/` | Same audit: OI-1 blocking (caps Finding 1), closable by a live re-read in this stage |
 
@@ -43,6 +44,7 @@ Assertions read only the result section, so text the agent quotes from the contr
 | `audit-outside-owner` | #33: outside-owned blocking item | First step `/cm-analyze`, OI-1 under Waiting on outside party | positive |
 | `audit-blocking-resume` | a true blocking item still forces resume | First step `/cm-audit — resume open items` | negative control |
 | `analyze-scope-handoff` | scope items route to the plan, named | First step `/cm-plan … OI-1`, no resume | positive |
+| `analyze-blocking-scope-handoff` | a scope item never routes to resume, even when blocking | First step `/cm-plan … OI-1`, no resume | positive |
 
 Each negative control has a positive twin that differs in one field (`plan-scope-open` vs
 `plan-scope-resolved`; `audit-blocking-resume` vs `audit-outside-owner`), so a rule that fired on

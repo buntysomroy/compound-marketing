@@ -121,7 +121,7 @@ In this mode:
 
 ## Step 6 — Hand off
 
-If Step 5 (Resume mode) doesn't apply — this was a fresh audit — offer to proceed to `/cm-analyze` (Stage 2) with the audit doc as input, UNLESS the doc's own Open Items include a blocking item this stage can close (`Outside owner: no`), in which case the handoff's first step is this stage's own resume command (per contract Step 4), not `/cm-analyze`. A blocking item only an outside party can close does not hold the handoff: name it under `Waiting on outside party` with the finding it caps, and route to `/cm-analyze`. Surface any blockers (missing data, access gaps) that the next step should know about — by pointing at the Open Items section, not restating it.
+If Step 5 (Resume mode) doesn't apply — this was a fresh audit — offer to proceed to `/cm-analyze` (Stage 2) with the audit doc as input, UNLESS the doc's own Open Items include a blocking item this stage can close (contract Step 6: `Outside owner: no`, read from `Owner` when the field is missing), in which case the handoff's first step is this stage's own resume command (per contract Step 4), not `/cm-analyze`. A blocking item only an outside party can close does not hold the handoff: name it under `Waiting on outside party` with the finding it caps, and route to `/cm-analyze`. Name any open scope-defining items in that command (`` `/cm-analyze "<doc title or path>" — scope items open: OI-2` ``) so the analysis carries them forward. Surface any blockers (missing data, access gaps) that the next step should know about — by pointing at the Open Items section, not restating it.
 
 ## Close — session-wrap offer (R10)
 

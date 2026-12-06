@@ -66,14 +66,23 @@ Write a dated markdown doc (ce-plan-style — a durable artifact, not just chat)
   4. **What's not** — 2–4 points, each with number + root cause + cost of inaction.
   5. **What to change** — scored table (Impact / Effort / Ownership / Why), or the RICE-mode table (Reach / Impact / Confidence / Effort / Score) when scoring an existing opportunity list — the two aren't mutually exclusive; RICE mode adds a "Scored Opportunity Backlog" subsection rather than replacing this one.
   6. **Watch-outs / data caveats** — provisional numbers, gates (e.g. landing-page-audit before any pause), tracking discrepancies, anything unverified.
-  7. **Open Items** (contract Step 6) — every unresolved gap, each with all three flags. Tag a material "what are we building" question (the deliverable, direction or target is not settled, and the plan would differ with the answer) `Scope-defining: yes`, even when it is not blocking: the analysis can still finish, and `/cm-plan`'s Scope gate settles it.
+  7. **Open Items** (contract Step 6) — every unresolved gap, each with all three flags. Tag a material "what are we building" question (the deliverable, direction or target is not settled, and the plan would differ with the answer) `Scope-defining: yes`, even when it is not blocking: the analysis can still finish, and `/cm-plan`'s Scope gate settles it. Carry forward every open scope-defining and outside-owned item from the audit's Open Items, still open and with the same wording, so the plan's Scope gate sees it.
 - Render numbers cleanly (resolve IDs to names; show CoS as % with its ROAS twin). State the **framing** (internal "we found + fixed" prep vs client-facing — paid-vendor analysis is internal, never blame the vendor).
 
 Confirm the doc path in chat and render the bottom line + the "what to change" table inline so the user can act without opening the file.
 
 ## Step 5 — Hand off
 
-The doc is the input to `/cm-plan`. Surface the single highest-leverage recommendation as the suggested next move, and emit the contract Step 4 handoff block. Its `First step` follows the contract: this stage's resume command when a blocking item this stage can close remains; otherwise `/cm-plan`, with any scope-defining open items named in the command (`` `/cm-plan "<doc title>" — scope items open: OI-2` ``) and any outside-owned blocking items listed under `Waiting on outside party`.
+The doc is the input to `/cm-plan`. Surface the single highest-leverage recommendation as the suggested next move, and emit the contract Step 4 handoff block. Its `First step` follows the contract: this stage's resume command when a blocking item this stage can close remains; otherwise `/cm-plan`, with any scope-defining open items named in the command (`` `/cm-plan "<doc title or path>" — scope items open: OI-2` ``) and any outside-owned blocking items listed under `Waiting on outside party`.
+
+## Resume Mode (closing a prior analysis's open items)
+
+Recognize it when the invocation names a prior analysis doc, says "resume open items", or is the literal `` `/cm-analyze — resume open items: "<doc title>"` `` a handoff emitted. Then, as in `/cm-audit` Step 5:
+
+1. Read that doc's `## Open Items` in full; that is the scope, not a fresh Step 1–3 pass.
+2. For each item this stage can close (contract Step 6), do only what its `Closes when` needs: pull the one missing number, reconcile the one discrepancy, re-read the one live value. Leave scope-defining and outside-owned items open; resume cannot close them.
+3. Write a new dated analysis (same profile, same run ID) whose Open Items mark each closed item `closed (<date>, <one-line resolution>)`, carry the rest forward, and add any new ones. Revise only the findings and "What to change" rows the closed items touched. Never edit the prior dated doc in place.
+4. Hand off per Step 5.
 
 ## Close — session-wrap offer (R10)
 
