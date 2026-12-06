@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# used-by: none (run by hand by a maintainer after editing the skills it covers; see README.md here)
 # Creative-loop fixture dry runs (KTD6). Each case runs /cm-creative-loop as a fresh, read-only
 # `claude -p` agent against the fixtures in this folder, then asserts on the output.
 # Usage: docs/fixtures/creative-loop/run-dry-runs.sh [out-dir] [case ...]

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# used-by: none (run by hand by a maintainer after editing the skills it covers; see README.md here)
 # Success-line fixture dry runs (#21). Each case runs one cm-* skill as a fresh, read-only
 # `claude -p` agent against a copy of one fixture workspace, then asserts on labelled lines of the
 # agent's "## Dry-run result" section, never on its narration (a narrated "I will not derive bands"
