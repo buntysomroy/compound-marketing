@@ -70,7 +70,7 @@ Use the intent→stage table to recommend ONE entry stage with a one-line reason
 | "Test this before we roll it out" / plan action is a measured test  | `/cm-experiment` (companion)          |
 | "Produce a creative asset" / "make the next ad image or headline and read it back" / plan action of type "produce creative" / a creative-iteration artifact to resume | `/cm-creative-loop` (companion) |
 | "Capture this learning / mark this decision"                        | `/cm-compound` (no dispatcher needed) |
-| "What's our target CAC/ROAS/CPL for this channel" / no `Client Context` doc yet / cm-audit blocked on the success line | `/cm-channel-discovery` (no dispatcher needed) |
+| "What's our target CAC/ROAS/CPL for this channel" / "record the success line we agreed" (metric or not) / no `Client Context` doc yet / cm-audit blocked on the success line | `/cm-channel-discovery` (no dispatcher needed) |
 | "Pause/hand off this cm session" / "what's the state of this cm run" / session ending or forking mid-stage | `/cm-handoff` (no dispatcher needed) |
 | "Set up/update my voice profile" / "seed my voice from these samples" | `/cm-build-voice` (no dispatcher needed) |
 | Drafting/revising any outward client message — "sound like me" / "gate this draft" | `/cm-sound-like-me` (no dispatcher needed) |

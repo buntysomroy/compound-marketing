@@ -21,9 +21,9 @@ Establish:
 - **Client identifier** — maps to your client/account folder
 - **Channel(s) in scope** — paid search, paid social, email/lifecycle, organic/SEO, CRO, full-funnel
 - **Time horizon** — default last 30 days + trend over 90 days; adjust if recency matters (e.g., post-launch)
-- **The success line** — what "good" means for this client (ROAS/CoS for ecom paid, CAC:LTV for SaaS, CPL for lead-gen, revenue-per-send for email). Pull from the `Client Context — <Channel> — <Client Display Name>` doc (see Step 2) — never assume a generic benchmark.
+- **The success line** — what "good" means for this client, in whichever shape the client agreed: metric bands (ROAS/CoS for ecom paid, CAC:LTV for SaaS, CPL for lead-gen, revenue-per-send for email), a metric with no bands yet, or an agreed outcome that is deliberately not a metric (goals + guardrails). Read it from the `Client Context — <Channel> — <Client Display Name>` doc (see Step 2) and carry it forward as written. Never assume a generic benchmark, and never derive bands or a metric target over an agreed outcome.
 
-If the success line doesn't exist yet (no `Client Context` doc for this client+channel) or is stale, invoke **`/cm-channel-discovery`** to resolve and persist it before proceeding — don't ask an ad hoc question yourself and let the answer evaporate at session end. Any other framing gap (client identifier, channel, time horizon) still gets ONE outcome-framed question directly.
+If there is no `Client Context` doc for this client+channel, first search this project's dated Analysis, Plan and Solution artifacts and the decisions log for a success line that was recorded but never persisted, and name what you searched. Either way, invoke **`/cm-channel-discovery`** before proceeding, because it is the only writer of the success line. If you found a recorded line, hand it over with its source so discovery records it verbatim and confirms it, without re-interviewing or banding it. If nothing was found, or the line is stale, discovery resolves it. Don't ask an ad hoc question yourself and let the answer evaporate at session end. Any other framing gap (client identifier, channel, time horizon) still gets ONE outcome-framed question directly.
 
 ## Step 2 — Read client context (MANDATORY, before pulling live data)
 
@@ -75,7 +75,7 @@ Write a dated markdown doc — findings only, no recommendations yet:
 # <Client> — <Channel> Audit — <YYYY-MM-DD>
 
 ## Context
-- Success line: <metric + target>
+- Success line: <verbatim from the Client Context doc, in its shape — metric bands, metric with no bands yet, or agreed outcome (no metric, by design) with its guardrails> (Client Context, set <date>)
 - Period: <date range>
 - Sources: <sheet ID / platform / SOP refs>
 - Prior CM cycle: <link to last analysis doc if any>
@@ -103,6 +103,8 @@ Write a dated markdown doc — findings only, no recommendations yet:
   - *Status:* open
 - **OI-2** — ...
 ```
+
+When the success line is an agreed outcome, report every metric as an observation, including one the agreement ruled out as the measure. Don't place it in a band or against a target the client didn't set.
 
 Show the doc path in chat. Render the "What the data shows" summary inline (top 5 most significant findings, one line each) so you can see if the data is usable before the insight stage runs. Any finding tagged `⚠️ HYPOTHESIS` in "What the data shows" because of an unresolved gap should reference the Open Item by ID ("see OI-1") rather than restating the caveat inline.
 
