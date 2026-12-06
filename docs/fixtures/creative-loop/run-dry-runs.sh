@@ -42,7 +42,9 @@ run_case() { # name contract invocation must-regex must-not-regex
     echo "HARNESS-BROKEN $name (no dry-run result; see $f)"; return 2; fi
   local ok=1
   grep -Eq -- "$4" "$f" || { ok=0; echo "  missing expected: /$4/"; }
-  if [ -n "$5" ] && grep -Eq -- "$5" "$f"; then ok=0; echo "  found forbidden: /$5/"; fi
+  # The forbidden check reads only the result section: an agent explaining that a refusal does
+  # NOT fire ("so there is no `REFUSED (missing constraint)`") must not count as the refusal.
+  if [ -n "$5" ] && sed -n '/Dry-run result/,$p' "$f" | grep -Eq -- "$5"; then ok=0; echo "  found forbidden: /$5/"; fi
   if [ $ok = 1 ]; then echo "PASS $name"; return 0; else echo "FAIL $name (see $f)"; return 1; fi
 }
 
