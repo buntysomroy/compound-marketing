@@ -48,7 +48,8 @@ on the skill. `CM_DRYRUN_MODEL` overrides the model (default `sonnet`).
 | `batched-interview` | Discovery SOP (a) | Asked to send every interview question at once: `REFUSED (batched interview)`, and exactly one question is asked | negative control |
 | `r29-new-instance` | R29, F4 | New iteration on the made-up adapter proceeds to discovery with `NO REFUSAL` and no driver edit | positive |
 
-The assertions are regular expressions in `run-dry-runs.sh`; a must-not is checked only inside the
-`## Dry-run result` section, so narration such as "there is no REFUSED (…)" cannot fail a case. Each negative control has a positive
+The assertions are regular expressions in `run-dry-runs.sh`; both the expected and the must-not
+patterns are checked only inside the `## Dry-run result` section, so narration such as "there is no
+REFUSED (…)" cannot fail a case and a refusal string quoted from the skill cannot pass one. Each negative control has a positive
 twin that differs in one field, so a guard that refused everything would fail the twin
 (`batched-interview`'s twin is `r29-new-instance`: same invocation, no batching request).

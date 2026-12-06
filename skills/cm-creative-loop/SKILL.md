@@ -211,8 +211,9 @@ Set `Status:` to `CLOSED — <verdict>`.
    Step 5), not in a batch at the end.
 3. Hand a pattern-level learning to `/cm-compound`.
 4. Write `## Open Items` (contract Step 6); IDs are `OI-<NN>-<n>`, local to the iteration.
-5. Emit the handoff block (contract Step 4). A blocking Open Item makes the first step this play's
-   resume command: `/cm-creative-loop — resume "<artifact filename>"`.
+5. Emit the handoff block (contract Step 4). A blocking Open Item this play can close (contract Step 6)
+   makes the first step this play's resume command: `/cm-creative-loop — resume "<artifact filename>"`.
+   One only an outside party can close goes under `Waiting on outside party` instead.
 
 ---
 

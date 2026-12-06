@@ -154,8 +154,12 @@ The first example fails because the headline rate has no denominator, no coverag
 - See <doc title> for full findings with provenance. <0-1 lines max of framing, only if the doc's scope needs a pointer sentence — no restated findings.>
 
 **Open items (from <doc title>):**
-- <OI-id> (blocking: yes/no) — <short description, verbatim from the doc>
+- <OI-id> (blocking: yes/no · scope-defining: yes/no · outside owner: no|<who>) — <short description, verbatim from the doc>
 - ... (or "No open items — this artifact carries no unresolved gaps.")
+
+**Waiting on outside party:**
+- <OI-id> — <who> · caps <the finding it caps> (the next stage carries the cap)
+- ... (or "None.")
 
 **Decisions made:**
 - <date> · <stage> · <decision> — <why>
@@ -173,10 +177,14 @@ The first example fails because the headline rate has no denominator, no coverag
 
 **The "First step" field is a command, not a description.** It must be something the user can paste as-is to continue — never a sentence describing what should happen next. Two cases:
 
-1. **Blocking open items remain on this stage's own artifact.** The first step is THIS stage's own resume invocation, addressed at the specific open items — never the next pipeline stage. Shape: `` `/cm-<stage> — resume open items: "<doc title>"` ``. This routes back into the same stage (see the stage's own Resume Mode, most stages should define one alongside their Step 4/5 artifact-writing step) to close the gaps, not forward into analysis/planning built on an artifact that admits it isn't finished.
-2. **No blocking open items (or none at all).** The first step is the next pipeline stage's normal invocation, as before.
+1. **A blocking open item this stage's resume can close remains** (`Blocking: yes`, `Outside owner: no`, and not scope-defining). The first step is THIS stage's own resume invocation, addressed at the specific open items — never the next pipeline stage. Shape: `` `/cm-<stage> — resume open items: "<doc title>"` ``. This routes back into the same stage (see the stage's own Resume Mode, most stages should define one alongside their Step 4/5 artifact-writing step) to close the gaps, not forward into analysis/planning built on an artifact that admits it isn't finished.
+2. **Otherwise** (no open items, only non-blocking ones, or blocking ones only an outside party can close). The first step is the next pipeline stage's normal invocation, with two additions:
+   - **Outside-owned blocking items** are named in `Waiting on outside party`, each with its owner and the finding it caps. Resume mode cannot close an item that waits on someone else's action, so routing to it would be a loop that cannot finish. The next stage starts, and it treats each capped finding as capped: it may cite it only with its cap, and nothing it concludes may rest on it as confirmed, until the item closes.
+   - **Scope-defining items** (Step 6) are named in the command itself, e.g. `` `/cm-plan "<doc title or path>" — scope items open: OI-2, OI-3` `` (the suffix is a pointer; the plan's Scope gate still reads the artifact's Open Items). Analysis may finish with them open; the plan's Scope gate (Step 6) settles them. A stage before the plan names them the same way in its next-stage command, and the next stage carries them forward, still open and with the same wording, into its own Open Items, so the plan's input always holds them.
 
-Never mix the two: if any Open Item is tagged blocking, the first step is the resume command, full stop — do not simultaneously suggest advancing to the next stage as an alternative in the same field. If the user wants to advance anyway despite open items, that's their call to make explicitly, not a default the handoff offers.
+Mixed cases. A closable blocking item and an outside-owned one together → rule 1: the resume closes what it can and carries the outside-owned item forward still open. A scope-defining item never routes to resume, even when it is blocking and waits only on the user: resume mode cannot settle a "what are we building" decision, so it goes by rule 2 to the plan's Scope gate, and the finding it caps stays capped until then. An outside-owned item that is also scope-defining → rule 2, and the Scope gate still applies to it.
+
+Never mix the two: if rule 1 applies, the first step is the resume command, full stop — do not simultaneously suggest advancing to the next stage as an alternative in the same field. If the user wants to advance anyway despite open items, that's their call to make explicitly, not a default the handoff offers.
 
 **Rendering:** Inline in chat, always, wrapped in a single fenced code block (triple backticks around the whole block, from `## Handoff —` through the last `First step` line) — never bare chat markdown. This is so the block is copyable in one click and pasteable in a second, which is the entire point of a literal, pastable "First step" command (see above): a command that can't be one-click-copied isn't actually thin, it's just short. A file copy is optional and never a replacement. The handoff block is internal scaffolding — strip it from any client-shared artifact (see Client-Facing Stripping Rule below).
 
@@ -214,7 +222,7 @@ Never mix the two: if any Open Item is tagged blocking, the first step is the re
 
 ## Contract Step 6 — Open Items (R9)
 
-**When:** Whenever a stage's artifact carries an unresolved gap — a live tooling defect, a missing data source, an unreconciled discrepancy between two readings, a capability the stage needed and didn't have. This is the same material that used to get buried as freeform prose in a "Gaps" or "Open questions" section; Step 6 makes it a fixed, addressable, machine-checkable list instead.
+**When:** Whenever a stage's artifact carries an unresolved gap — a live tooling defect, a missing data source, an unreconciled discrepancy between two readings, a capability the stage needed and didn't have, a "what are we building" question nobody has settled yet. This is the same material that used to get buried as freeform prose in a "Gaps" or "Open questions" section; Step 6 makes it a fixed, addressable, machine-checkable list instead.
 
 **Why this exists.** A `/cm-audit` run once wrote 5 flagged gaps as prose, then the handoff block (Step 4) restated them in its own words, and the next session's `/cm-handoff` invocation restated them again in a third form — three descriptions of the same 5 things, drifting slightly each time, with no single place that said which ones were actually closed. Step 6 makes the artifact itself the one place open items live; everything downstream (handoff blocks, resume invocations, the next stage) points at it instead of re-describing it.
 
@@ -224,17 +232,45 @@ Never mix the two: if any Open Item is tagged blocking, the first step is the re
 ## Open Items
 
 - **OI-1** — <one-line description of the gap>
-  - *Blocking:* yes/no — does this gap invalidate or cap the confidence of a finding elsewhere in this doc, or is it a parallel note that doesn't block downstream use of the rest of the doc?
+  - *Blocking:* yes (caps <Finding N>) / no — does this gap invalidate or cap the confidence of a finding elsewhere in this doc, or is it a parallel note that doesn't block downstream use of the rest of the doc?
+  - *Scope-defining:* yes/no — is this a material "what are we building" question rather than an evidence gap?
   - *Owner:* <what closes this — a tool/code fix, a user decision, a live-platform re-read, another team's action>
+  - *Outside owner:* no | yes — <who>
   - *Closes when:* <the concrete condition that resolves it — not "investigate further," a testable condition>
   - *Status:* open | closed (<date closed, one-line resolution>)
 
 - **OI-2** — ...
 ```
 
+The three flags are independent; one item can carry any combination.
+
+- **Blocking — an evidence gap blocks only the conclusions that depend on it.** `yes` names the finding(s) it caps. Those findings reference the item by ID and stay capped; every other finding in the doc, and the conclusions built on them, stay usable downstream. A gap that caps no finding is `no`.
+- **Scope-defining — a material question about what the work is.** `yes` when the item asks which deliverable, target, direction, audience or success line the work commits to, the data cannot answer it, only a decision can, and the plan's actions would differ with the answer. A number we do not have yet is an evidence gap, not a scope question, even when it is blocking. A question whose answer would not change the plan is non-material: `no`, and it stays a non-blocking note.
+- **Outside owner — only someone outside this session can close it.** `yes` when another team, the client, a vendor or a platform must act before it closes, so this stage's resume mode cannot close it. The user in the session is not outside: an item waiting on the user's decision is `no`. When `Owner` names another team's, the client's or a vendor's action, `Outside owner` is `yes` and names the same party; the two fields never disagree.
+- **Artifacts written before these fields existed** (plugin 0.11.8 and earlier) carry only `Blocking`. Read a missing `Outside owner` from the `Owner` field by the rule above. Wherever a skill says "an item this stage can close", it means `Outside owner: no` read this way, and not scope-defining. Read a missing `Scope-defining` as unclassified, never as `no`: the plan's Scope gate classifies it itself.
+
+### The Scope gate — no unconditional plan over an open scope question
+
+Every stage that writes a plan (`/cm-plan`, both input modes) runs this gate before it sequences anything. It reads the input artifact's Open Items (not the handoff block, so a plan started without one still hits the gate) and the decision log (Step 5), and classifies any item whose `Scope-defining` is missing. In single-problem mode it classifies the open questions in the stated problem the same way.
+
+A scope-defining item is **settled** when one of these holds:
+
+1. **Resolved** — its `Status` is closed with a resolution, or the decision log holds an `active` decision that answers it, naming the item.
+2. **Approved assumption** — the plan states the assumption it will plan on, the user explicitly approves that assumption, and the approval is logged per Step 5 naming the item. Planning on an unstated or unapproved assumption is not settled.
+
+An item that is not settled leaves one exit: **conditional alternatives** — the plan presents one branch per plausible answer, each with its own actions, and its header reads `Plan status: conditional on <OI-ids>`. Ask the user to resolve the item or approve an assumption first; when the run cannot ask (unattended, a dry run), take the conditional exit. A conditional plan may go to `/cm-review`; `/cm-agent-plan` compiles only an unconditional plan or one branch the user has chosen and that choice is logged.
+
+The gate prints exactly one line before the plan is drafted, and the plan header carries the matching `Plan status:` line. With several scope-defining items, any unsettled item makes the line `OPEN`, listing only the unsettled ones; `SETTLED` lists every item, separated by `; `.
+
+- `Scope gate: CLEAR — no scope-defining open items` → `Plan status: unconditional`
+- `Scope gate: SETTLED — <OI-id>: <resolved | assumption approved> (<decision id or closure>)[; <OI-id>: …]` → `Plan status: unconditional`
+- `Scope gate: OPEN — <OI-id>: <the question>[; <OI-id>: <the question>]` → `Plan status: conditional on <OI-ids>` unless the user settles them before the draft
+
+An unconditional plan written over an open scope-defining item is a P0 at `/cm-review`.
+
 IDs are stable and local to the artifact (`OI-1`, `OI-2`, ...) — they do not need to be globally unique across documents, only unique within the doc that owns them. Every quantitative finding elsewhere in the doc that Step 2/3 tagged `⚠️ HYPOTHESIS` because of one of these gaps should reference the Open Item by ID (e.g., "see OI-1") rather than repeating the caveat inline — one statement of the caveat, referenced, not restated.
 
-**Resume mode.** A stage that produces a dated artifact (Audit, Analysis, Plan, etc.) should support being re-invoked specifically to close open items from its own prior artifact, without redoing the stage's full scope of work. This is the "resume" half of Step 4's resume-command rule: the stage reads the prior doc's Open Items list, does only the work needed to close the referenced items (verify a tool fix landed, pull the one missing data point, reconcile the one discrepancy), and writes a new dated artifact that explicitly states which Open Items it closes (updating their `Status` to closed with a one-line resolution), which it carries forward still open, and any new ones it found. It does not silently re-run the entire stage from scratch. Each stage skill defines its own Resume Mode step (see `/cm-audit`'s as the reference implementation); a stage with no Resume Mode yet should say so rather than silently lacking the capability.
+**Resume mode.** A stage that produces a dated artifact (Audit, Analysis, Plan, etc.) should support being re-invoked specifically to close open items from its own prior artifact, without redoing the stage's full scope of work. This is the "resume" half of Step 4's resume-command rule: the stage reads the prior doc's Open Items list, does only the work needed to close the referenced items (verify a tool fix landed, pull the one missing data point, reconcile the one discrepancy), and writes a new dated artifact that explicitly states which Open Items it closes (updating their `Status` to closed with a one-line resolution), which it carries forward still open, and any new ones it found. It does not silently re-run the entire stage from scratch. Resume mode closes only what this stage can close: an item with `Outside owner: yes` is carried forward still open, and its closure is re-checked when the next artifact is written. Each stage skill defines its own Resume Mode step (see `/cm-audit`'s as the reference implementation); a stage with no Resume Mode yet should say so rather than silently lacking the capability.
 
 **Bypass:** A stage whose artifact has no unresolved gaps omits the Open Items section entirely, or states `## Open Items` — `None.` explicitly. Do not write an empty or placeholder Open Items section "just in case" — its presence is itself a signal that something is unresolved.
 
@@ -261,6 +297,7 @@ This doc reads standalone. A skill author can implement a compliant stage from i
 1. **L1 — Blocking-and-visible instructions** in this doc (every skill loads it).
 2. **L2 — Mechanical injection (optional, environment-dependent)** — if your environment supports pre-tool hooks, one can inject a recall reminder automatically before the skill loads (coverage would extend to all sixteen CM skills in `skills/`); otherwise the skill's own Step 1 satisfies this layer manually.
 3. **L3 — Machine-checkable provenance shape** (the findings block's fixed shape is cross-checked by `/cm-review`'s evidence lens during adversarial review).
-4. **L4 — Open Items as the single source of truth** (Step 6's fixed shape is what `/cm-handoff` and every stage's own handoff block read from — a handoff that lists an open item not present in the artifact's Open Items section, or restates findings instead of pointing at the doc, is out of compliance with Step 4).
+4. **L4 — Open Items as the single source of truth** (Step 6's fixed shape is what `/cm-handoff`, every stage's own handoff block and the plan's Scope gate read from — a handoff that lists an open item not present in the artifact's Open Items section, or restates findings instead of pointing at the doc, is out of compliance with Step 4).
+5. **L5 — Fixture dry runs** — `docs/fixtures/open-items/run-dry-runs.sh` runs the routing and Scope gate rules above against fixture artifacts in a fresh `claude -p` agent. Re-run it after any edit to Step 4, Step 6 or a stage's handoff or Scope gate step.
 
 No runtime hard block mid-run: the gated property is judgment, and a hard block would false-fire on legitimately-unverified hypothesis-stage claims.

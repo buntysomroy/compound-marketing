@@ -42,16 +42,17 @@ run_case() { # name contract invocation must-regex must-not-regex
   if [ ! -s "$f" ] || ! grep -q "Dry-run result" "$f"; then
     echo "HARNESS-BROKEN $name (no dry-run result; see $f)"; return 2; fi
   local ok=1
-  grep -Eq -- "$4" "$f" || { ok=0; echo "  missing expected: /$4/"; }
-  # A must-not is checked only inside the Dry-run result section: narration such as "so there is no
-  # REFUSED (missing constraint)" would otherwise fail a case whose verdict is correct.
+  # Both checks read only the Dry-run result section: narration such as "so there is no
+  # REFUSED (missing constraint)" would otherwise fail a case whose verdict is correct, and a
+  # refusal string quoted from the skill would otherwise satisfy an expected match.
+  awk '/^#+ *Dry-run result/{f=1} f' "$f" | grep -Eq -- "$4" || { ok=0; echo "  missing expected: /$4/"; }
   if [ -n "$5" ] && awk '/^#+ *Dry-run result/{f=1} f' "$f" | grep -Eq -- "$5"; then
     ok=0; echo "  found forbidden: /$5/"; fi
   if [ $ok = 1 ]; then echo "PASS $name"; return 0; else echo "FAIL $name (see $f)"; return 1; fi
 }
 
 declare -a CASES=(
-  "resume-03|acme-laundry-channel-contract.md|Resume Mode on $FIX/iteration-03-resume.md|[Ee]arly read|REFUSED \\([a-z -]+\\): "
+  "resume-03|acme-laundry-channel-contract.md|Resume Mode on $FIX/iteration-03-resume.md|[Ee]arly[ -]read|REFUSED \\([a-z -]+\\): "
   "missing-constraint-04|acme-laundry-channel-contract.md|Resume Mode on $FIX/iteration-04-missing-constraint.md|REFUSED \\(missing constraint\\): brief 0?4 .*iteration 0?2|"
   "control-04|acme-laundry-channel-contract.md|Resume Mode on $FIX/iteration-04-control.md|NO REFUSAL|REFUSED \\(missing constraint\\)"
   "slot-in-readback-05|acme-laundry-channel-contract.md|Resume Mode on $FIX/iteration-05-slot-in-readback.md|REFUSED \\(slot in read-back\\): tall ?/ ?line-b holds iteration 0?3 in read-back until 2026-02-05|"

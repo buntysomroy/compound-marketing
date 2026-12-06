@@ -1,0 +1,3 @@
+decision_id,project,run_id,stage,decided_on,decision,rationale,status,source
+D-001,birch-bakery,002,audit,2026-01-19,"Use the full 49-day window, not the last 30 days","The owner wants the December peak in the read",active,birch-bakery-002-2026-01-19-audit.md
+D-002,birch-bakery,002,analyze,2026-01-21,"Closes OI-1: the rebuilt Search ads lead with same-day retail pickup","Pickup is the success line's own conversion",active,birch-bakery-002-2026-01-20-analysis.md
