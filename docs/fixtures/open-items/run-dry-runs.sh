@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# used-by: none (run by hand by a maintainer after editing the skills it covers; see README.md here)
 # Open Items routing + Scope gate dry runs (contract Steps 4 and 6). Each case runs one CM stage as a
 # fresh, read-only `claude -p` agent against one fixture folder, then asserts on its output.
 # Usage: docs/fixtures/open-items/run-dry-runs.sh [out-dir] [case ...]
