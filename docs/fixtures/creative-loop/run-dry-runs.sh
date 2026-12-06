@@ -51,7 +51,7 @@ run_case() { # name contract invocation must-regex must-not-regex
 }
 
 declare -a CASES=(
-  "resume-03|acme-laundry-channel-contract.md|Resume Mode on $FIX/iteration-03-resume.md|[Ee]arly read|REFUSED \\([a-z -]+\\): "
+  "resume-03|acme-laundry-channel-contract.md|Resume Mode on $FIX/iteration-03-resume.md|[Ee]arly[ -]read|REFUSED \\([a-z -]+\\): "
   "missing-constraint-04|acme-laundry-channel-contract.md|Resume Mode on $FIX/iteration-04-missing-constraint.md|REFUSED \\(missing constraint\\): brief 0?4 .*iteration 0?2|"
   "control-04|acme-laundry-channel-contract.md|Resume Mode on $FIX/iteration-04-control.md|NO REFUSAL|REFUSED \\(missing constraint\\)"
   "slot-in-readback-05|acme-laundry-channel-contract.md|Resume Mode on $FIX/iteration-05-slot-in-readback.md|REFUSED \\(slot in read-back\\): tall ?/ ?line-b holds iteration 0?3 in read-back until 2026-02-05|"
