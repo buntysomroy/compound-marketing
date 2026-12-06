@@ -2,7 +2,7 @@
 
 - **Project / run:** birch-bakery / 002
 - **Scope:** Placard Search account, 2025-12-01 to 2026-01-18 (49 days)
-- **Success line:** cost per pickup order under $9.00, agreed with the owner 2025-11-10
+- **Success line:** metric bands on cost per pickup order — scale at ≤ $9.00, hold at $9.00–$12.00, pull back at ≥ $12.00 (Client Context, set 2025-11-10)
 - **Sources:** birch-bakery-002-2026-01-19-audit.md; Placard Search export pulled 2026-01-19 (all 14 ad groups, full window)
 - **Prepared by:** CM analyze stage, 2026-01-20
 

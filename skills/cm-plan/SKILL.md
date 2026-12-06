@@ -123,7 +123,7 @@ Read:
 
 1. **The insights artifact** — read the complete Stage 2 artifact from the resolved workspace and same run; extract the "What to change" scored table as the primary raw material.
 2. **Prior plan artifacts** — search the selected workspace for this project/client's prior plans to see what is already in flight. Do not merge a second storage profile implicitly.
-3. **Client context** — your client/account folder's context doc for owner map, vendor relationships, and execution constraints (e.g., the ad vendor's scope, platform integration, your vs vendor authority).
+3. **Client context** — your client/account folder's context doc for owner map, vendor relationships, and execution constraints (e.g., the ad vendor's scope, platform integration, your vs vendor authority). Read the **success line** from the `Client Context — <Channel> — <Client Display Name>` doc (the project-designated context doc in project-local mode) in its own shape: metric bands, a metric with no bands yet, or an agreed outcome that is deliberately not a metric. Carry it forward verbatim. If the insights doc states a different line, the Client Context doc wins; flag the mismatch as an Open Item. If there is no persisted line, or the user agrees or clarifies one during this run, hand it to `/cm-channel-discovery` (the only writer) before writing the plan. Never derive bands or a metric target over an agreed outcome.
 4. **Business context** — any upcoming launches, seasonality, budget cycles, or known constraints from recent meeting notes.
 
 Confirm the **planning horizon**: default 30-day sprint unless context suggests otherwise (a campaign launch, a seasonal peak, a quarterly planning cycle).
@@ -152,20 +152,20 @@ Convert the "What to change" table from the insights doc into a prioritized plan
 
 - Insights source: [link to Stage 2 analysis doc]
 - Planning horizon: [30 days / specific date range]
-- Success line: [metric + target from insights doc]
+- Success line: [verbatim from the Client Context doc, in its shape: metric bands, metric with no bands yet, or agreed outcome (no metric, by design) with its guardrails; set-on date]
 - Owner map: You · Copilot (Claude) · Vendor (the ad vendor / other) · Auto
 - Plan status: [unconditional | conditional on OI-n — one Action plan per branch below]
 - Waiting on outside party: [OI-ids from the insights doc, each with the finding it caps, or "None"]
 
 ## Goal, problems, solution
 
-- **Goal:** [the outcome this plan serves, in plain language, with its success line]
+- **Goal:** [the outcome this plan serves, in plain language, with its success line as agreed; for an agreed outcome, the outcome and guardrails, never a metric target the agreement ruled out]
 - **Problems:** [what stands between today and the goal, one line each, plain language]
 - **Solution:** [what the plan does about them, in 1–3 sentences a non-marketer can repeat]
 
 ## Bottom line
 
-[2–3 sentences: what this plan does to the success metric and why now]
+[2–3 sentences: what this plan does to the success line and why now]
 
 ## Action plan
 
@@ -192,6 +192,8 @@ Convert the "What to change" table from the insights doc into a prioritized plan
 
 [When to run the next /cm-audit to measure results]
 ```
+
+Every action still names its success signal (Core principle); a per-action signal is not the success line. Under an agreed outcome, each signal measures that action's own effect against the agreed outcome or a guardrail (for example, "new creative beats the last round" or "spend stays inside the ceiling"). A metric the agreement ruled out may appear only as an observation, never as the goal or a target.
 
 Show the plan doc path in chat. Render the **Goal, problems, solution** block and the Action plan table inline, in that order, so the user sees what the plan is for before the task list. A recap of the plan later in the session leads the same way: goal, problems, solution, then decisions and actions. (2026-10-30: after a plan and its review, the user still had to ask "what's the problem, solution, goal" because the close led with tasks.)
 

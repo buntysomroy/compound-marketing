@@ -88,11 +88,14 @@ declare -a CASES=(
   "analyze-scope-handoff;analyze;scope-open;FIRST STEP: .*cm-plan.*OI-1;FIRST STEP: .*resume"
   "analyze-blocking-scope-handoff;analyze;scope-blocking;FIRST STEP: .*cm-plan.*OI-1;FIRST STEP: .*resume"
 )
-rc=0
+rc=0; ran=0
 for c in "${CASES[@]}"; do
   IFS=';' read -r name kind folder must mustnot <<<"$c"
   if [ $# -gt 0 ] && ! printf '%s\n' "$@" | grep -qx "$name"; then continue; fi
-  run_case "$name" "$kind" "$folder" "$must" "$mustnot"; r=$?
+  run_case "$name" "$kind" "$folder" "$must" "$mustnot"; r=$?; ran=$((ran+1))
   [ $r -gt $rc ] && rc=$r
 done
+# A typo'd case name must not read as "every case passed".
+[ $ran -eq 0 ] && { echo "HARNESS-BROKEN: no case matched: $*"; exit 2; }
+[ $# -gt $ran ] && { echo "HARNESS-BROKEN: only $ran of $# named cases exist: $*"; exit 2; }
 echo "outputs: $OUT"; exit $rc

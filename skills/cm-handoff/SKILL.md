@@ -189,7 +189,7 @@ handoff format instead of pointing here, that is the defect this skill exists to
 
 ## Change record
 
-- **2026-12-06 (0.11.8)** — Mode C follows the contract's new routing: a blocking item only an
+- **2026-12-06 (0.11.9)** — Mode C follows the contract's new routing: a blocking item only an
   outside party can close is named under `Waiting on outside party` and no longer forces a resume
   loop (#33); scope-defining items are named in the next-stage command for the plan's Scope gate (#22).
 

@@ -23,10 +23,10 @@ An insight with no cited number from the actual account/data is an opinion, not 
 Establish, briefly:
 
 - **Domain / channel** — paid ads (Google/Meta), SEO, email/lifecycle, CRO, content, social, full-funnel. This selects the framework + the specialist (Step 3).
-- **The profitability / success line** — what "good" means for THIS client account (ROAS / CoS for ecom paid; CAC:LTV; pipeline/CPL for lead-gen; open/click/revenue-per-send for email). Confirm from client context, never assume a generic benchmark.
+- **The profitability / success line** — what "good" means for THIS client account, read from the `Client Context — <Channel> — <Client Display Name>` doc (the project-designated context doc in project-local mode) in whichever shape it was agreed. That may be metric bands (ROAS / CoS for ecom paid; CAC:LTV; pipeline/CPL for lead-gen; open/click/revenue-per-send for email), a metric with no bands yet, or an agreed outcome that is deliberately not a metric (goals + guardrails). Carry it forward as written. Never assume a generic benchmark, and never derive bands or a metric target over an agreed outcome.
 - **Inputs available** — the audit output (`/cm-audit` if it ran), the live data source, and the context docs (Step 2).
 
-If the domain or success line is genuinely unclear, ask ONE outcome-framed question, then proceed.
+**This stage never writes the success line, and never drops one.** If the success line is absent, stale or unclear, invoke `/cm-channel-discovery` before writing the analysis doc. The same applies if the user states, agrees or clarifies one during this run (for example, "we agreed success here is not a cost target"). Hand over any line the user stated, verbatim with its source, so discovery records it in its own shape and the next `/cm-audit` finds it. Then continue against the persisted line. Don't settle it with an ad hoc question whose answer lives only in this stage's dated doc. If the domain (not the success line) is genuinely unclear, ask ONE outcome-framed question, then proceed.
 
 ## Step 2 — Read the data + ground in methodology (MANDATORY, before any conclusion)
 
@@ -60,8 +60,8 @@ Write a dated markdown doc (ce-plan-style — a durable artifact, not just chat)
 
 - **Location:** use the audit's resolved artifact profile and stable run ID. Project-local: `CM Artifacts/<project-slug>-<run-id>-<YYYY-MM-DD>-analysis.md`. Shared Drive: `Analysis — <Channel> — <Client Display Name> — <YYYY-MM-DD>.docx`.
 - **Structure:**
-  1. **Header** — account/scope, period, success line, sources (sheet IDs, SOPs, meeting docs), prepared-by + date.
-  2. **Bottom line** — 2–3 sentences: healthy vs the success line? trending which way?
+  1. **Header** — account/scope, period, success line (verbatim from the Client Context doc, with its shape and set-on date), sources (sheet IDs, SOPs, meeting docs), prepared-by + date.
+  2. **Bottom line** — 2–3 sentences: healthy vs the success line? trending which way? Judge it in the line's own shape: against the bands and sustained-signal window for metric bands, or against the agreed outcome and its guardrails for an agreed outcome. Under an agreed outcome, report a ruled-out metric only as an observation, never as the verdict.
   3. **What's working** — 2–4 points, each with the number + why.
   4. **What's not** — 2–4 points, each with number + root cause + cost of inaction.
   5. **What to change** — scored table (Impact / Effort / Ownership / Why), or the RICE-mode table (Reach / Impact / Confidence / Effort / Score) when scoring an existing opportunity list — the two aren't mutually exclusive; RICE mode adds a "Scored Opportunity Backlog" subsection rather than replacing this one.

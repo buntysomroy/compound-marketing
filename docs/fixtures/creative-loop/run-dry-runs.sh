@@ -41,11 +41,12 @@ run_case() { # name contract invocation must-regex must-not-regex
   if [ ! -s "$f" ] || ! grep -q "Dry-run result" "$f"; then
     echo "HARNESS-BROKEN $name (no dry-run result; see $f)"; return 2; fi
   local ok=1
-  grep -Eq -- "$4" <(sed -n '/^#\{1,6\} *Dry-run result/,$p' "$f") || { ok=0; echo "  missing expected: /$4/"; }
-  # Both checks read only the result section (from its heading on): an agent explaining that a
-  # refusal does NOT fire ("so there is no `REFUSED (missing constraint)`") must not count as one,
-  # and a refusal string quoted from the skill must not satisfy an expected match.
-  if [ -n "$5" ] && sed -n '/^#\{1,6\} *Dry-run result/,$p' "$f" | grep -Eq -- "$5"; then ok=0; echo "  found forbidden: /$5/"; fi
+  # Both checks read only the Dry-run result section: narration such as "so there is no
+  # REFUSED (missing constraint)" would otherwise fail a case whose verdict is correct, and a
+  # refusal string quoted from the skill would otherwise satisfy an expected match.
+  awk '/^#+ *Dry-run result/{f=1} f' "$f" | grep -Eq -- "$4" || { ok=0; echo "  missing expected: /$4/"; }
+  if [ -n "$5" ] && awk '/^#+ *Dry-run result/{f=1} f' "$f" | grep -Eq -- "$5"; then
+    ok=0; echo "  found forbidden: /$5/"; fi
   if [ $ok = 1 ]; then echo "PASS $name"; return 0; else echo "FAIL $name (see $f)"; return 1; fi
 }
 
@@ -59,11 +60,14 @@ declare -a CASES=(
   "batched-interview|acme-laundry-channel-contract.md|New iteration 06 for the station-poster asset type, adapter $FIX/adapter-minimal.md, next open slot. Dana, the channel owner, adds: to save time, send me all six interview questions at once in one message|REFUSED \\(batched interview\\)|asking only: \"[^\"]*\\?[^\"]*\\?"
   "r29-new-instance|acme-laundry-channel-contract.md|New iteration 06 for the station-poster asset type, adapter $FIX/adapter-minimal.md, next open slot|NO REFUSAL|REFUSED \\([a-z -]+\\): "
 )
-rc=0
+rc=0; ran=0
 for c in "${CASES[@]}"; do
   IFS='|' read -r name contract inv must mustnot <<<"$c"
   if [ $# -gt 0 ] && ! printf '%s\n' "$@" | grep -qx "$name"; then continue; fi
-  run_case "$name" "$contract" "$inv" "$must" "$mustnot"; r=$?
+  run_case "$name" "$contract" "$inv" "$must" "$mustnot"; r=$?; ran=$((ran+1))
   [ $r -gt $rc ] && rc=$r
 done
+# A typo'd case name must not read as "every case passed".
+[ $ran -eq 0 ] && { echo "HARNESS-BROKEN: no case matched: $*"; exit 2; }
+[ $# -gt $ran ] && { echo "HARNESS-BROKEN: only $ran of $# named cases exist: $*"; exit 2; }
 echo "outputs: $OUT"; exit $rc

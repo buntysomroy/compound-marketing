@@ -21,13 +21,15 @@ Assertions read only the result section, so text the agent quotes from the contr
 
 ## Folders
 
+Every `scope-*` folder also holds the client's `Client Context —` doc (success line as metric bands), because `/cm-plan` reads the success line from there.
+
 | Folder | What it holds |
 | --- | --- |
 | `scope-open/` | Analysis with OI-1 scope-defining and open (ad-copy direction not chosen), plus a non-material OI-2 |
 | `scope-resolved/` | Same, OI-1 closed by logged decision D-002 |
 | `scope-assumption/` | Same, OI-1 still open, decision D-003 approves planning on a stated assumption naming OI-1 |
 | `scope-none/` | Analysis whose only open item is a non-material, non-blocking note |
-| `scope-untagged/` | 0.11.7-shape analysis: OI-1 is the same scope question, tagged only `Blocking: no` |
+| `scope-untagged/` | Pre-0.11.9-shape analysis: OI-1 is the same scope question, tagged only `Blocking: no` |
 | `scope-blocking/` | Same as `scope-open/`, but OI-1 is also blocking and waits only on the user |
 | `audit-outside-owner/` | Podcast audit: OI-1 blocking (caps Finding 3), only the outside podcast producer can close it |
 | `audit-blocking-resume/` | Same audit: OI-1 blocking (caps Finding 1), closable by a live re-read in this stage |
