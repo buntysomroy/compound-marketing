@@ -78,7 +78,8 @@ Rules:
 - The skill is the one that OWNS the next step: `ce-work` for an implementation-ready plan,
   `ce-plan` for a brainstorm/requirements doc, `ce-doc-review` for a plan awaiting review,
   `cm-<next stage>` for a CM stage doc with no blocking Open Items, `cm-<same stage> — resume open
-  items:` when the artifact's Open Items include a blocking one (contract Step 4 rule).
+  items:` when the artifact's Open Items include a blocking one this stage can close (contract Step 4
+  rule; a blocking item only an outside party can close does not route to resume).
 - Line 2 is the tracker pointer when one exists (`Work Board item: <id>` in ZenMaid; the issue URL
   in RPD). `/gut-check` fires on it; hydration reads it.
 - Scope a unit range only when the plan itself defines units and the next session should stop
@@ -111,8 +112,9 @@ next session reads the file directly.
 
 When a CM stage completes, emit the contract Step 4 block verbatim (one fenced block from
 `## Handoff — <Stage> complete` through `First step`). Its `First step` line is a Mode A invocation:
-the same stage's resume command if any Open Item is blocking, the next stage's invocation otherwise
-— one command, never both. Open Items are copied from the artifact's Step 6 section with the same IDs
+the same stage's resume command if a blocking Open Item this stage can close remains, the next
+stage's invocation otherwise (naming any scope-defining items, with outside-owned blocking items under
+`Waiting on outside party`) — one command, never both. Open Items are copied from the artifact's Step 6 section with the same IDs
 and wording; findings are never restated (contract Step 4, and this skill's whole reason to exist).
 
 ## Session verdict — mandatory on every handoff
@@ -136,7 +138,7 @@ Collect pointers, not content:
 
 1. **Artifacts created or updated** — title + Drive path/link for each. Findings live only there.
 2. **Open Items** — from each artifact's `## Open Items` (contract Step 6), copied verbatim with IDs
-   and blocking flags. An artifact with no Open Items section has none; say so, do not invent.
+   and all three flags (blocking, scope-defining, outside owner). An artifact with no Open Items section has none; say so, do not invent.
 3. **Decisions made** — AskUserQuestion answers, chat confirmations. Logged per contract Step 5 or
    logged now (Step 3 below).
 4. **Carried-over / don't-repeat** (Mode C only) — the one field this skill composes rather than
@@ -185,6 +187,10 @@ choice here, not the block's prose. If a workspace instruction file is found car
 handoff format instead of pointing here, that is the defect this skill exists to end — repoint it.
 
 ## Change record
+
+- **2026-12-06 (0.11.8)** — Mode C follows the contract's new routing: a blocking item only an
+  outside party can close is named under `Waiting on outside party` and no longer forces a resume
+  loop (#33); scope-defining items are named in the next-stage command for the plan's Scope gate (#22).
 
 - **2026-10-02 (0.11.1)** — Mandatory `Session verdict: CONTINUE HERE | HAND OFF` line opens every
   handoff's setup prose (Bunty). ZenMaid's Drive-root `CLAUDE.md` carries the same binding so an older

@@ -27,7 +27,7 @@ This is the **Compile half** of the execution bridge — the marketing analogue 
 
 ## Step 1 — Read the approved plan
 
-**Required input:** the approved plan from the resolved artifact workspace plus its exact Stage 4 review receipt. In project-local mode, read `<project-slug>-<run-id>-...-plan.md` and the matching `review.md`; in shared-Drive mode, read the Plan `.docx` with its Lens Review Summary. Refuse a plan revision that was not the one reviewed.
+**Required input:** the approved plan from the resolved artifact workspace plus its exact Stage 4 review receipt. In project-local mode, read `<project-slug>-<run-id>-...-plan.md` and the matching `review.md`; in shared-Drive mode, read the Plan `.docx` with its Lens Review Summary. Refuse a plan revision that was not the one reviewed. Refuse a plan whose header reads `Plan status: conditional on …` until the user has chosen one branch and that choice is logged (contract Step 6 › The Scope gate); then compile only that branch.
 
 Also read:
 

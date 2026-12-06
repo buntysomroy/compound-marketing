@@ -31,7 +31,16 @@ A plan with no success signal is a wish list. Every action names: who does it, w
 
 > **Invariant exception (documented, intentional).** The CM pipeline's rule is "each stage consumes the prior stage's doc." Single-problem mode is an **explicit exception**: its upstream is a problem statement + evidence, **not** a `/cm-analyze` doc. This is why `/cm-plan` can safely serve a reactive single-problem entry without re-creating a second pipeline.
 
-Both modes write a dated artifact, then hand off to `/cm-review` for the adversarial lens pass. The full-account flow is **Steps 1–5 below**; the single-problem flow is the **"Single-problem mode — methodology"** section immediately below (intake → evidence gate → draft → `/cm-review` → synthesize → approval gate), applying the same owner-map + evidence-pre-gate rules.
+Both modes run the **Scope gate** below before drafting, write a dated artifact, then hand off to `/cm-review` for the adversarial lens pass. The full-account flow is **Steps 1–5 below**; the single-problem flow is the **"Single-problem mode — methodology"** section immediately below (intake → evidence gate → draft → `/cm-review` → synthesize → approval gate), applying the same owner-map + evidence-pre-gate rules.
+
+## Scope gate — both modes, before any draft (contract Step 6)
+
+A plan cannot answer a "what are we building" question without inventing the answer. So before drafting or sequencing anything, run the contract's Scope gate (`reference/protocol-cm-stage-contract.md` › Step 6 › The Scope gate) against the input:
+
+1. Read the input artifact's `## Open Items` section and the decision log. Do not rely on the handoff block or the invocation to say which items are scope-defining: an item with no `Scope-defining` field is unclassified, and you classify it here by the contract's definition. In single-problem mode, classify the open questions in the stated problem the same way.
+2. Print the gate's one line exactly as the contract gives it: `Scope gate: CLEAR — …`, `Scope gate: SETTLED — …` or `Scope gate: OPEN — …`.
+3. On `OPEN`: ask the user to resolve each open item or approve a stated assumption, one question at a time, and log the answer per contract Step 5 naming the item. If they settle every item, the plan is unconditional. If they do not, or the run cannot ask, draft conditional alternatives: one branch per plausible answer, each with its own actions, and `Plan status: conditional on <OI-ids>` in the header.
+4. Non-scope open items (evidence gaps, outside-owned items) do not hold the plan; a finding an item caps is cited with its cap, never as confirmed.
 
 ## Single-problem mode — methodology
 
@@ -42,7 +51,7 @@ A client problem/opportunity (from an investigation, a brief, a meeting, or an a
 
 ### The 7-step flow
 
-1. **Intake** — capture: client slug, the problem, and the evidence already in hand.
+1. **Intake** — capture: client slug, the problem, and the evidence already in hand. Then run the Scope gate above.
 2. **Evidence gate (pre-draft)** — confirm the data is the FULL pull, not a sample. If a number came from a sampled/secondary source (a daily-brief sample, a dashboard tile), re-pull the authoritative source before drafting. Do NOT draft on un-verified numbers.
 3. **Draft** the artifact (template below).
 4. **Lens review** — dispatch all 4 lens agents in parallel over the draft (`cm-lens-evidence`, `cm-lens-measurement`, `cm-lens-ownership`, `cm-lens-brand-client`) via `/cm-review`. **Read the drafted artifact and embed its FULL text inline in each agent prompt between `<ARTIFACT>…</ARTIFACT>` markers — never pass only a file path.** A pathless task returns a single `missing` finding, and every real finding must quote a verbatim substring from the inline artifact (the anti-hallucination guard).
@@ -57,6 +66,8 @@ A client problem/opportunity (from an investigation, a brief, a meeting, or an a
 ```
 <!-- cm:solution -->
 # CM Solution — <Client> — <Problem>
+
+Plan status: <unconditional | conditional on OI-n>
 
 ## 1. Problem
 <recap, every claim linked to evidence in §2>
@@ -117,6 +128,8 @@ Read:
 
 Confirm the **planning horizon**: default 30-day sprint unless context suggests otherwise (a campaign launch, a seasonal peak, a quarterly planning cycle).
 
+Then run the **Scope gate** (above) on the insights artifact before sequencing.
+
 ## Step 2 — Sequence the actions
 
 Convert the "What to change" table from the insights doc into a prioritized plan. Sequencing rules:
@@ -141,6 +154,8 @@ Convert the "What to change" table from the insights doc into a prioritized plan
 - Planning horizon: [30 days / specific date range]
 - Success line: [metric + target from insights doc]
 - Owner map: You · Copilot (Claude) · Vendor (the ad vendor / other) · Auto
+- Plan status: [unconditional | conditional on OI-n — one Action plan per branch below]
+- Waiting on outside party: [OI-ids from the insights doc, each with the finding it caps, or "None"]
 
 ## Goal, problems, solution
 
@@ -188,7 +203,7 @@ After rendering the plan table, call out the single action most likely to fail r
 
 ## Step 5 — Hand off
 
-The handoff block opens with the plan's one-line goal and one-line solution before the next command, so the next session starts from what the plan is for. Offer to proceed to `/cm-review` (Stage 4) to adversarially probe the plan before committing to execution. Always recommend running the review before Stage 5 — the lenses exist to catch things the planner misses.
+The handoff block opens with the plan's one-line goal and one-line solution before the next command, and carries the `Plan status:` line, so the next session starts from what the plan is for. Offer to proceed to `/cm-review` (Stage 4) to adversarially probe the plan before committing to execution. Always recommend running the review before Stage 5 — the lenses exist to catch things the planner misses.
 
 ## Close — session-wrap offer (R10)
 

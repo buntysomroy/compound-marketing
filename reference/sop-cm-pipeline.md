@@ -200,8 +200,9 @@ Every stage (including `/cm-audit`, `/cm-analytics-audit`, `/cm-experiment`, and
 1. **Decisions recall** — dispatch `cm-learnings-researcher` and list findings visibly before any stage work.
 2. **Findings confirmation** — before artifact write, render findings with provenance (claim → source → denominator/coverage → proxy-validity note), then block for user confirmation.
 3. **Quantitative-claim rule** — every headline rate carries its denominator and coverage; "6.67% bounce" without "81 of 580 processed (14% coverage)" fails the gate.
-4. **Handoff block** — emit inline after artifact write (What & why / Carried-over context / Don't-repeat / First step).
+4. **Handoff block** — emit inline after artifact write (What & why / Open items / Waiting on outside party / Carried-over context / Don't-repeat / First step).
 5. **Decision-time logging** — append decisions to the selected profile's decision log at the moment they're made (`<project-slug>-decisions.csv` locally; `Learning — Decisions — <Client>` in shared Drive).
+6. **Open Items** — every unresolved gap in a fixed shape with three flags (blocking, scope-defining, outside owner); a scope-defining item stops an unconditional plan until the plan's Scope gate settles it.
 
 This contract is the cross-cutting requirement for all sixteen CM skills in `skills/` (`/cm` plus fifteen `cm-*`). Read it before any stage run.
 

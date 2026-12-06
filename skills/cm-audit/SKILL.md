@@ -97,8 +97,10 @@ Write a dated markdown doc — findings only, no recommendations yet:
 [Contract Step 6 shape — every unresolved gap this audit couldn't close: a live tooling defect, missing data, an unreconciled discrepancy between sources, a capability gap. Omit this heading entirely, or write "None." under it, if the audit closed clean.]
 
 - **OI-1** — <one-line description>
-  - *Blocking:* yes/no
-  - *Owner:* <tool/code fix | user decision | live-platform re-read | other>
+  - *Blocking:* yes (caps <finding>) / no
+  - *Scope-defining:* yes/no
+  - *Owner:* <tool/code fix | user decision | live-platform re-read | other team's action>
+  - *Outside owner:* no | yes — <who>
   - *Closes when:* <concrete, testable condition>
   - *Status:* open
 - **OI-2** — ...
@@ -119,7 +121,7 @@ In this mode:
 
 ## Step 6 — Hand off
 
-If Step 5 (Resume mode) doesn't apply — this was a fresh audit — offer to proceed to `/cm-analyze` (Stage 2) with the audit doc as input, UNLESS the doc's own Open Items include a blocking item, in which case the handoff's first step is this stage's own resume command (per contract Step 4), not `/cm-analyze`. Surface any blockers (missing data, access gaps) that the next step should know about — by pointing at the Open Items section, not restating it.
+If Step 5 (Resume mode) doesn't apply — this was a fresh audit — offer to proceed to `/cm-analyze` (Stage 2) with the audit doc as input, UNLESS the doc's own Open Items include a blocking item this stage can close (`Outside owner: no`), in which case the handoff's first step is this stage's own resume command (per contract Step 4), not `/cm-analyze`. A blocking item only an outside party can close does not hold the handoff: name it under `Waiting on outside party` with the finding it caps, and route to `/cm-analyze`. Surface any blockers (missing data, access gaps) that the next step should know about — by pointing at the Open Items section, not restating it.
 
 ## Close — session-wrap offer (R10)
 

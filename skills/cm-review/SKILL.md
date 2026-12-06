@@ -43,7 +43,7 @@ Each agent returns a JSON array of findings: `[{"claim": "...", "verdict": "..."
 After all 4 agents return:
 
 1. **Triage by severity:**
-   - **P0** — plan is not executable as written; must be fixed before Stage 5
+   - **P0** — plan is not executable as written; must be fixed before Stage 5. Always P0: a plan whose header reads `Plan status: unconditional` while its input artifact holds an open scope-defining item that is not settled (contract Step 6 › The Scope gate).
    - **P1** — significant issue; strongly recommend fixing; can proceed with explicit acknowledgment
    - **P2** — notable gap or risk; surface as Open question for you
    - **P3** — minor / informational; include in watch-outs

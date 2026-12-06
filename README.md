@@ -53,7 +53,7 @@ The methodology docs the skills point to live in `reference/`:
 
 - `protocol-compound-marketing.md` — the north-star vision.
 - `sop-cm-pipeline.md` — stage order, artifact naming, and the report-at-each-gate discipline.
-- `protocol-cm-stage-contract.md` — the shared per-stage behavioral contract (recall, findings confirmation, quantitative-claim rule, handoff block, decision-time logging).
+- `protocol-cm-stage-contract.md` — the shared per-stage behavioral contract (recall, findings confirmation, quantitative-claim rule, handoff block, decision-time logging, open items with the plan's Scope gate).
 - `sop-cm-experiment.md` — experiment design + tracking.
 - `protocol-cm-creative-adapter.md` — the six-slot adapter contract `/cm-creative-loop` runs against; `adapter-pmax-image.md` is the first adapter.
 - `sop-cm-creative-discovery.md` — the creative discovery method (one-question-per-turn owner interview, gut-check, reference-and-beat, brand-and-source kit).

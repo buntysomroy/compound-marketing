@@ -1,0 +1,3 @@
+decision_id,project,run_id,stage,decided_on,decision,rationale,status,source
+D-001,birch-bakery,002,audit,2026-01-19,"Use the full 49-day window, not the last 30 days","The owner wants the December peak in the read",active,birch-bakery-002-2026-01-19-audit.md
+D-003,birch-bakery,002,plan,2026-01-22,"Assumption approved for OI-1: plan the rebuild on same-day retail pickup as the lead direction until the owner decides otherwise","The owner approved planning on this stated assumption; the pastry-box question stays open",active,birch-bakery-002-2026-01-20-analysis.md
