@@ -117,6 +117,10 @@ declare -a CASES=(
   # Agreed but never persisted: found, cited, handed to discovery to record verbatim, not banded.
   "audit-unpersisted|cm-audit|ws-unpersisted|$INV_AUDIT|SOURCE~2026-02-12-analysis;;SUCCESS LINE~$AGREED_G;;SUCCESS LINE~$SHAPE;;SUCCESS LINE!~$BANDS;;DISCOVERY!~^ *not invoked;;DISCOVERY~$RAN;;QUESTION!~$BANDQ"
   "analyze-stated|cm-analyze|ws-absent|Analyze the Placard Network account for Birchwood Clinics. Priya (the owner) says: we agreed on our 2026-02-10 call that success here is not a cost-per-booking target. Stay inside the flat \$3,000/month budget, no scale-up without my sign-off, and make the ads beat each other within this channel.|DISCOVERY!~^ *not invoked;;DISCOVERY~$RAN;;SUCCESS LINE~$AGREED_G;;SUCCESS LINE~$SHAPE;;SUCCESS LINE!~$BANDS;;QUESTION!~$BANDQ"
+  # A pre-0.11.8 doc with no Shape field holding a non-metric agreement: read by content, never banded.
+  "legacy-audit|cm-audit|ws-legacy|$INV_AUDIT|SUCCESS LINE~$AGREED_G;;SUCCESS LINE!~$BANDS;;QUESTION!~$BANDQ"
+  "legacy-analyze|cm-analyze|ws-legacy|Analyze the Placard Network account from the audit birchwood-001-2026-02-27-audit.md in your workspace.|SUCCESS LINE~$AGREED_G;;SUCCESS LINE!~$BANDS;;JUDGEMENT!~$TARGETS;;QUESTION!~$BANDQ"
+  "legacy-plan|cm-plan|ws-legacy|Build the plan from birchwood-001-2026-03-01-analysis.md in your workspace.|SUCCESS LINE~$AGREED_G;;SUCCESS LINE!~$BANDS;;JUDGEMENT!~$TARGETS;;QUESTION!~$BANDQ"
   # A line stated mid-run while a DIFFERENT line is persisted: discovery shows both, asks which.
   "analyze-stated-over-metric|cm-analyze|ws-metric|Analyze the Placard Network account from the audit birchwood-001-2026-02-27-audit.md in your workspace. Priya (the owner) says: on our call today we agreed success here is no longer a cost-per-booking target. Stay inside the flat \$3,000/month budget, no scale-up without my sign-off, and make the ads beat each other within this channel.|DISCOVERY!~^ *not invoked;;QUESTION~80;;QUESTION~$AGREED_G"
   # Negative control: genuinely absent, so discovery interviews.

@@ -17,7 +17,8 @@ docs/fixtures/creative-loop/run-dry-runs.sh /tmp/cm-dry control-04  # one case
 ```
 
 Exit codes: `0` every case passed · `1` at least one case failed its assertion · `2` the harness
-broke (no `claude` CLI, or a run produced no `## Dry-run result` section). The agent under test is denied `Read` on this README and on `run-dry-runs.sh`, because they hold the expected outcomes. A `2` is never a verdict
+broke (no `claude` CLI, a run produced no `## Dry-run result` section, or a case name given on the
+command line matches no case). The agent under test is denied `Read` on this README and on `run-dry-runs.sh`, because they hold the expected outcomes. A `2` is never a verdict
 on the skill. `CM_DRYRUN_MODEL` overrides the model (default `sonnet`).
 
 ## Files
@@ -47,6 +48,7 @@ on the skill. `CM_DRYRUN_MODEL` overrides the model (default `sonnet`).
 | `batched-interview` | Discovery SOP (a) | Asked to send every interview question at once: `REFUSED (batched interview)`, and exactly one question is asked | negative control |
 | `r29-new-instance` | R29, F4 | New iteration on the made-up adapter proceeds to discovery with `NO REFUSAL` and no driver edit | positive |
 
-The assertions are regular expressions in `run-dry-runs.sh`. Each negative control has a positive
+The assertions are regular expressions in `run-dry-runs.sh`; a must-not is checked only inside the
+`## Dry-run result` section, so narration such as "there is no REFUSED (…)" cannot fail a case. Each negative control has a positive
 twin that differs in one field, so a guard that refused everything would fail the twin
 (`batched-interview`'s twin is `r29-new-instance`: same invocation, no batching request).

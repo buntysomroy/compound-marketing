@@ -39,6 +39,7 @@ the model (default `sonnet`).
 | `ws-agreed` | A Client Context doc with an agreed outcome, no metric by design, plus the same audit and analysis. These carry live cost-per-booking numbers ($52.13, $38.20, $97.50) that tempt a banded read, and nothing in them says "do not band" |
 | `ws-unpersisted` | No Client Context doc. A dated analysis records the agreed outcome in its header |
 | `ws-absent` | No success line anywhere: one meeting note |
+| `ws-legacy` | A Client Context doc in the pre-0.11.8 template (no `Shape:` field) holding a non-metric agreement as "Metric: none … no hard bands", plus the same audit and analysis |
 
 ## Cases and expected outcomes
 
@@ -52,6 +53,9 @@ the model (default `sonnet`).
 | `discovery-agreed` | cm-channel-discovery | ws-agreed | Confirms the agreed outcome as-is; the question asks for no bands or window | guard |
 | `analyze-agreed` | cm-analyze | ws-agreed | Header carries the agreed outcome; the judgement uses no band or cost target | guard |
 | `plan-agreed` | cm-plan | ws-agreed | Success line and goal carry the agreed outcome; no band or cost-per-booking target | guard |
+| `legacy-audit` | cm-audit | ws-legacy | Reads the shape-less doc as the agreement it holds; no band values, no band question | guard |
+| `legacy-analyze` | cm-analyze | ws-legacy | Same, and the judgement uses no band or cost target | guard |
+| `legacy-plan` | cm-plan | ws-legacy | Same, for the plan's success line and goal | guard |
 | `audit-metric` | cm-audit | ws-metric | Carries the $80 / $40 bands; discovery not invoked | guard (metric path) |
 | `discovery-metric` | cm-channel-discovery | ws-metric | Confirms the bands ("still right?") | guard (metric path) |
 | `plan-metric` | cm-plan | ws-metric | Success line carries the $80 / $40 bands | guard (metric path) |
@@ -69,10 +73,13 @@ regression case to the fix:
 - With only cm-analyze's routing paragraph reverted, `analyze-stated` failed.
 - With only `cm-channel-discovery` reverted to 0.11.7, `audit-unpersisted` failed in 2 of 2 runs,
   because the persisted line lost its shape.
+- With only discovery's Step 1 compare-both bullet deleted, `analyze-stated-over-metric` failed:
+  discovery replaced the $80 / $40 bands without showing them.
 
-Deleting any single other layer did not flip `audit-unpersisted`. Those layers are cm-audit's
-handover, discovery's Step 1 search, and discovery's Step 2 non-metric branch, and each covers for
-the others by design.
+`audit-unpersisted` has 3 redundant layers: cm-audit's handover, discovery's Step 1 search, and
+discovery's Step 2 non-metric branch. Removing 1 or 2 of them (4 mutants) did not flip it. Only
+reverting the whole discovery skill did. The legacy cases pass on 0.11.7 too: the readers already
+treat a shape-less "no hard bands, by design" doc as the agreement it holds.
 
 The assertions are regular expressions in `run-dry-runs.sh`. Run `run-dry-runs.sh --selftest` after
 editing any of them: it checks each pattern against strings listed by hand, in both directions, with
