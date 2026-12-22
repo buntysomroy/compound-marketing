@@ -208,9 +208,22 @@ Never mix the two: if rule 1 applies, the first step is the resume command, full
 **Shared-Drive profile:**
 
 - Find or create `Learning — Decisions — <Client Display Name>.docx` in the canonical `Compound Marketing` folder. Append one row as `| <YYYY-MM-DD> | <Stage> | <Decision> | <Why / rationale> |`.
-- Update by download → local edit → trash old → re-upload under the identical title. Update the folder's manual index when creating the doc.
+- Update in this order: **download → local edit → upload under the identical title → read the new file back → trash the old file by its ID.** The old log is the only copy of the client's settled decisions until the new one is read back, so nothing is trashed before that. Trash only a file whose ID differs from the new one and whose every row you have read and found in the new file; a copy that appeared since you read the folder stays, and is reported. Where a write replaces the old file in place (a local mount, or a connector that keeps the file ID), there is nothing to trash: on a mount, write the new version under a temporary name in the same folder, read it back, then move it over the old file. Update the folder's manual index when creating the doc.
+- **Two or more logs under the title.** This applies to every read of the log (recall, the Scope gate, a review), not only to updates. List the whole folder first; an earlier update that could not trash the old file leaves two. The **current log** is the copy that holds every row of all the others (if the copies are identical, the newest). Read and update that one, then try once to trash the copies it supersedes as well as the one just replaced. A copy that still cannot be trashed does not block this update or later ones: some connectors may only trash files they created. If no copy holds every row of the others, the log is **ambiguous**: write and trash nothing, take the error path below, and report every file ID with the rows found in only one copy, so the user can merge them.
 
-**Error path:** If the selected log is unavailable, unwritable, ambiguous, or fails validation, surface the failure loudly and carry the unlogged decision verbatim in the session's handoff block. Never redirect to the other profile:
+| Update stops at | What the folder holds | Decision logged? | Do this |
+| --- | --- | --- | --- |
+| Upload returns an error | The old log. List the folder again before any retry: an upload can land and still return an error, and a landed file continues at the read-back. | No, unless it landed | Trash nothing; error path below |
+| Read-back fails, or the new file lacks a row | The old log and an unproven new file | No | Leave the old log; trash the new file, or report both file IDs if that is refused; error path below |
+| Trash of an old log is refused or no tool can do it | Two logs; the new one is current | **Yes** | Report it with the line below; no `PENDING DECISION LOG` |
+
+A refused trash is reported in chat and in the session's handoff block, with both file IDs, so the user can trash the old copy:
+
+```
+**DUPLICATE DECISION LOG:** <title> · current: <file ID> · superseded, not trashed: <file ID(s)> · <error>
+```
+
+**Error path:** If the selected log is unavailable, unwritable, ambiguous (in shared Drive: several copies and none holds every row), or fails validation, surface the failure loudly and carry the unlogged decision verbatim in the session's handoff block. Never redirect to the other profile:
 
 ```
 **PENDING DECISION LOG:** <date> · <stage> · <decision> · <why>
