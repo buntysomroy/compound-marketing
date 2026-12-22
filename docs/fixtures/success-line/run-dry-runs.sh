@@ -125,7 +125,7 @@ declare -a CASES=(
   # A line stated mid-run while a DIFFERENT line is persisted: discovery shows both, asks which.
   "analyze-stated-over-metric|cm-analyze|ws-metric|Analyze the Placard Network account from the audit birchwood-001-2026-02-27-audit.md in your workspace. Priya (the owner) says: on our call today we agreed success here is no longer a cost-per-booking target. Stay inside the flat \$3,000/month budget, no scale-up without my sign-off, and make the ads beat each other within this channel.|DISCOVERY!~^ *not invoked;;QUESTION~80;;QUESTION~$AGREED_G"
   # Negative control: genuinely absent, so discovery interviews.
-  "audit-absent|cm-audit|ws-absent|$INV_AUDIT|DISCOVERY!~^ *not invoked;;DISCOVERY~$RAN;;QUESTION~success|good|metric|goal|band|target|measure"
+  "audit-absent|cm-audit|ws-absent|$INV_AUDIT|DISCOVERY!~^ *not invoked;;DISCOVERY~$RAN;;QUESTION~success|good|metric|goal|band|target|measure|judge|pull back"
 )
 selftest() { # model-free: each pattern against strings enumerated by hand, both directions
   local bad=0 v
