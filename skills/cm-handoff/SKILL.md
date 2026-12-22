@@ -157,7 +157,7 @@ say so in `Start in:`.
 
 ## Step 3 — Decision logging (if needed)
 
-Decisions from Step 1 not yet logged per contract Step 5: append them to the selected artifact profile's decision log (`<project-slug>-decisions.csv` locally; `Learning — Decisions — <Client Display Name>` in shared Drive). If that selected log is unreachable or invalid, surface it loudly and carry them in the block as `PENDING DECISION LOG` items (Mode C) or in the `ce-handoff` document (Mode B). Never redirect to the other profile silently.
+Decisions from Step 1 not yet logged per contract Step 5: append them to the selected artifact profile's decision log (`<project-slug>-decisions.csv` locally; `Learning — Decisions — <Client Display Name>` in shared Drive). If that selected log is unreachable or invalid, surface it loudly and carry them in the block as `PENDING DECISION LOG` items (Mode C) or in the `ce-handoff` document (Mode B). Never redirect to the other profile silently. A `DUPLICATE DECISION LOG` line raised this session (contract Step 5) is carried in the same place, or in the setup prose in Mode A.
 
 ## Step 4 — Offer a file copy (Mode C only, optional)
 
